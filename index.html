@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="pt" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca do Bairro — Todos os Exercícios</title>
+
+  <!-- Bootstrap 5.3.8 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts (Lora) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Identidade personalizada (Exercício 08) -->
+  <style>
+    :root {
+      --bs-primary: #23395B;
+      --bs-primary-rgb: 35, 57, 91;
+      --bs-link-color-rgb: 35, 57, 91;
+    }
+
+    [data-bs-theme="dark"] {
+      --bs-link-color-rgb: 155, 180, 220;
+    }
+
+    h1, h2, h3 {
+      font-family: "Lora", Georgia, serif;
+    }
+
+    .btn-primary {
+      --bs-btn-bg: #23395B;
+      --bs-btn-border-color: #23395B;
+      --bs-btn-hover-bg: #1A2B45;
+      --bs-btn-hover-border-color: #1A2B45;
+      --bs-btn-active-bg: #142136;
+      --bs-btn-active-border-color: #142136;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação responsiva + botão modo escuro (Exercícios 05 e 08) -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#inicio">
+        <i class="bi bi-book-half me-1" aria-hidden="true"></i> Biblioteca
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+        aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <a class="nav-link active" aria-current="page" href="#inicio">Início</a>
+          <a class="nav-link" href="#eventos">Eventos</a>
+          <a class="nav-link" href="#catalogo">Catálogo</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+          <a class="nav-link" href="#inscricao">Clube de Leitura</a>
+          <button id="tema" type="button" class="btn btn-outline-secondary btn-sm mt-2 mt-lg-0 ms-lg-2">
+            <i class="bi bi-moon" aria-hidden="true"></i> Mudar tema
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Faixa de destaque (Exercícios 01 e 03) -->
+  <header id="inicio" class="bg-body-tertiary text-center py-5 border-bottom">
+    <div class="container">
+      <h1 class="display-4 text-primary">Biblioteca do Bairro</h1>
+      <p class="lead mb-4">Livros, eventos e leitura para todos.</p>
+      <a class="btn btn-success btn-lg" href="#catalogo">
+        <i class="bi bi-book me-1" aria-hidden="true"></i> Ver catálogo
+      </a>
+    </div>
+  </header>
+
+  <main class="container py-4">
+
+    <!-- Breadcrumb (Exercício 05) -->
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#inicio">Início</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Biblioteca</li>
+      </ol>
+    </nav>
+
+    <!-- Alerta de feriado (Exercício 04) -->
+    <div class="alert alert-warning" role="alert">
+      <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
+      1 de dezembro, feriado: a biblioteca está fechada.
+    </div>
+
+    <!-- Carrossel de destaques (Exercício 07 Extra) -->
+    <div id="destaques" class="carousel slide mb-5" data-bs-ride="carousel">
+      <div class="carousel-inner rounded shadow-sm">
+        <div class="carousel-item active">
+          <img src="https://placehold.co/1200x360/23395B/ffffff?text=Clube+de+Leitura+de+Inverno" class="d-block w-100" alt="Clube de leitura de inverno">
+        </div>
+        <div class="carousel-item">
+          <img src="https://placehold.co/1200x360/1A2B45/ffffff?text=Novidades+de+Literatura+Portuguesa" class="d-block w-100" alt="Novidades de literatura portuguesa">
+        </div>
+        <div class="carousel-item">
+          <img src="https://placehold.co/1200x360/2E4A75/ffffff?text=Hora+do+Conto+Infantil" class="d-block w-100" alt="Hora do conto infantil">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#destaques" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#destaques" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Seguinte</span>
+      </button>
+    </div>
+
+    <!-- Grelha 8 + 4: Boas-vindas/Imagem + Horário em list-group (Exercícios 02, 03 e 05) -->
+    <section class="row g-4 mb-5">
+      <div class="col-12 col-lg-8">
+        <h2 class="h3">Bem-vindos!</h2>
+        <p>Descubra o nosso espaço de leitura comunitário com milhares de títulos disponíveis para empréstimo gratuito.</p>
+        <img class="d-none d-md-block img-fluid rounded mt-3"
+          src="https://placehold.co/800x300/e9ecef/23395B?text=Estantes+da+Biblioteca"
+          alt="Estantes da biblioteca">
+      </div>
+      <aside class="col-12 col-lg-4">
+        <h2 class="h4">Horário</h2>
+        <div class="bg-warning-subtle p-3 rounded mb-3">
+          <strong>Atenção:</strong> Horário de inverno em vigor.
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Seg. a sex.</span><span>9h–19h</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Sábado</span><span>10h–13h</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Domingo</span><span>Fechado</span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Eventos em grelha responsiva (Exercícios 02 e 04) -->
+    <section id="eventos" class="mb-5">
+      <h2 class="h3 mb-3">Próximos eventos</h2>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Hora do conto</h3>
+              <p class="card-text">Sábado às 10h30, leitura animada para famílias e crianças.</p>
+              <a class="btn btn-primary mt-auto" href="#inscricao">
+                <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Inscrever-me
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Clube de leitura</h3>
+              <p class="card-text">Quarta às 18h30, debate mensal sobre ficção contemporânea.</p>
+              <a class="btn btn-primary mt-auto" href="#inscricao">
+                <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Inscrever-me
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Oficina de escrita</h3>
+              <p class="card-text">Sexta às 17h, exercícios práticos de crónica e conto.</p>
+              <a class="btn btn-primary mt-auto" href="#inscricao">
+                <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Inscrever-me
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de 6 livros com badges e modais (Exercícios 04, 05 e 07) -->
+    <section id="catalogo" class="mb-5">
+      <h2 class="h3 mb-3">Catálogo</h2>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+        <!-- Livro 1 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://placehold.co/400x240/23395B/ffffff?text=Os+Maias" alt="Capa de Os Maias">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Os Maias <span class="badge text-bg-success">Novo</span></h3>
+              <p class="card-text">Eça de Queirós, 1888</p>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-maias">
+                  Ver detalhes
+                </button>
+                <a class="btn btn-primary" href="#">Reservar</a>
+              </div>
+            </div>
+            <div class="card-footer">Estante B3</div>
+          </div>
+        </div>
+
+        <!-- Livro 2 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://placehold.co/400x240/3b5998/ffffff?text=Mensagem" alt="Capa de Mensagem">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Mensagem</h3>
+              <p class="card-text">Fernando Pessoa, 1934</p>
+              <span class="badge rounded-pill text-bg-danger align-self-start mb-2">Emprestado</span>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-mensagem">
+                  Ver detalhes
+                </button>
+                <button type="button" class="btn btn-secondary" disabled>Reservar</button>
+              </div>
+            </div>
+            <div class="card-footer">Estante A1</div>
+          </div>
+        </div>
+
+        <!-- Livro 3 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://placehold.co/400x240/23395B/ffffff?text=Ensaio+sobre+a+Cegueira" alt="Capa de Ensaio sobre a Cegueira">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Ensaio sobre a Cegueira <span class="badge text-bg-success">Novo</span></h3>
+              <p class="card-text">José Saramago, 1995</p>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-ensaio">
+                  Ver detalhes
+                </button>
+                <a class="btn btn-primary" href="#">Reservar</a>
+              </div>
+            </div>
+            <div class="card-footer">Estante C2</div>
+          </div>
+        </div>
+
+        <!-- Livro 4 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://placehold.co/400x240/3b5998/ffffff?text=Memorial+do+Convento" alt="Capa de Memorial do Convento">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Memorial do Convento</h3>
+              <p class="card-text">José Saramago, 1982</p>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-memorial">
+                  Ver detalhes
+                </button>
+                <a class="btn btn-primary" href="#">Reservar</a>
+              </div>
+            </div>
+            <div class="card-footer">Estante C1</div>
+          </div>
+        </div>
+
+        <!-- Livro 5 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://placehold.co/400x240/23395B/ffffff?text=Contos" alt="Capa de Contos">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Contos</h3>
+              <p class="card-text">Sophia de Mello Breyner, 1962</p>
+              <span class="badge rounded-pill text-bg-danger align-self-start mb-2">Emprestado</span>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-contos">
+                  Ver detalhes
+                </button>
+                <button type="button" class="btn btn-secondary" disabled>Reservar</button>
+              </div>
+            </div>
+            <div class="card-footer">Estante D4</div>
+          </div>
+        </div>
+
+        <!-- Livro 6 -->
+        <div class="col">
+          <div class="card h-100">
+            <img class="card-img-top" src="https://placehold.co/400x240/3b5998/ffffff?text=Viagens+na+Minha+Terra" alt="Capa de Viagens na Minha Terra">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">Viagens na Minha Terra</h3>
+              <p class="card-text">Almeida Garrett, 1846</p>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-viagens">
+                  Ver detalhes
+                </button>
+                <a class="btn btn-primary" href="#">Reservar</a>
+              </div>
+            </div>
+            <div class="card-footer">Estante B1</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Paginação (Exercício 05) -->
+      <nav aria-label="Paginação do catálogo" class="mt-4">
+        <ul class="pagination justify-content-center">
+          <li class="page-item disabled"><a class="page-link" href="#catalogo" tabindex="-1">«</a></li>
+          <li class="page-item active" aria-current="page"><a class="page-link" href="#catalogo">1</a></li>
+          <li class="page-item"><a class="page-link" href="#catalogo">2</a></li>
+          <li class="page-item"><a class="page-link" href="#catalogo">3</a></li>
+          <li class="page-item"><a class="page-link" href="#catalogo">»</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- Perguntas Frequentes - Accordion (Exercício 07) -->
+    <section id="faq" class="mb-5">
+      <h2 class="h3 mb-3">Perguntas frequentes</h2>
+      <div class="accordion" id="accordionFaq">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#p1" aria-expanded="true" aria-controls="p1">
+              Posso renovar um livro?
+            </button>
+          </h3>
+          <div id="p1" class="accordion-collapse collapse show" data-bs-parent="#accordionFaq">
+            <div class="accordion-body">Sim, uma vez, por mais 15 dias, desde que não tenha reservas pendentes.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p2" aria-expanded="false" aria-controls="p2">
+              Quantos livros posso levar?
+            </button>
+          </h3>
+          <div id="p2" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+            <div class="accordion-body">Até 3 livros em simultâneo por um prazo inicial de 15 dias.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p3" aria-expanded="false" aria-controls="p3">
+              Há wi-fi gratuito?
+            </button>
+          </h3>
+          <div id="p3" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+            <div class="accordion-body">Sim, o acesso é gratuito em todas as salas de leitura.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p4" aria-expanded="false" aria-controls="p4">
+              Como faço o cartão de leitor?
+            </button>
+          </h3>
+          <div id="p4" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+            <div class="accordion-body">É gratuito e feito na hora ao balcão mediante documento de identificação.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário de inscrição no clube de leitura (Exercício 06) -->
+    <section id="inscricao" class="mb-4">
+      <h2 class="h3 mb-3">Inscrição no clube de leitura</h2>
+      <form class="row g-3 needs-validation" novalidate>
+        <div class="col-md-6">
+          <label for="nome" class="form-label">Nome</label>
+          <input id="nome" name="nome" type="text" class="form-control" required>
+          <div class="invalid-feedback">Indique o seu nome.</div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="email" class="form-label">E-mail</label>
+          <input id="email" name="email" type="email" class="form-control" required>
+          <div class="invalid-feedback">Indique um e-mail válido.</div>
+        </div>
+
+        <div class="col-12">
+          <label for="clube" class="form-label">Clube de leitura</label>
+          <select id="clube" name="clube" class="form-select" required>
+            <option value="" selected disabled>Escolha um clube...</option>
+            <option value="ficcao">Ficção contemporânea</option>
+            <option value="policial">Policial e mistério</option>
+            <option value="poesia">Poesia</option>
+          </select>
+          <div class="invalid-feedback">Selecione um clube.</div>
+        </div>
+
+        <div class="col-12">
+          <label for="comentarios" class="form-label">Comentários</label>
+          <textarea id="comentarios" name="comentarios" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="col-12">
+          <div class="form-check">
+            <input id="regras" type="checkbox" class="form-check-input" required>
+            <label for="regras" class="form-check-label">Li as regras do clube</label>
+            <div class="invalid-feedback">Tem de aceitar as regras do clube para avançar.</div>
+          </div>
+        </div>
+
+        <div class="col-12 d-grid d-md-block">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-send me-1" aria-hidden="true"></i> Inscrever-me
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>Rua das Flores, 12 — Biblioteca do Bairro</span>
+      <span class="small text-white-50">Bootstrap 5.3</span>
+    </div>
+  </footer>
+
+  <!-- Modais dos 6 livros (Exercício 07) -->
+  <div class="modal fade" id="modal-maias" tabindex="-1" aria-labelledby="titulo-maias" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="titulo-maias">Os Maias</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><p class="mb-1"><strong>Autor:</strong> Eça de Queirós</p><p class="mb-1"><strong>Ano:</strong> 1888</p><p class="mb-0"><strong>Estante:</strong> B3</p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="modal-mensagem" tabindex="-1" aria-labelledby="titulo-mensagem" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="titulo-mensagem">Mensagem</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><p class="mb-1"><strong>Autor:</strong> Fernando Pessoa</p><p class="mb-1"><strong>Ano:</strong> 1934</p><p class="mb-0"><strong>Estante:</strong> A1</p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="modal-ensaio" tabindex="-1" aria-labelledby="titulo-ensaio" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="titulo-ensaio">Ensaio sobre a Cegueira</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><p class="mb-1"><strong>Autor:</strong> José Saramago</p><p class="mb-1"><strong>Ano:</strong> 1995</p><p class="mb-0"><strong>Estante:</strong> C2</p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="modal-memorial" tabindex="-1" aria-labelledby="titulo-memorial" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="titulo-memorial">Memorial do Convento</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><p class="mb-1"><strong>Autor:</strong> José Saramago</p><p class="mb-1"><strong>Ano:</strong> 1982</p><p class="mb-0"><strong>Estante:</strong> C1</p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="modal-contos" tabindex="-1" aria-labelledby="titulo-contos" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="titulo-contos">Contos</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><p class="mb-1"><strong>Autor:</strong> Sophia de Mello Breyner</p><p class="mb-1"><strong>Ano:</strong> 1962</p><p class="mb-0"><strong>Estante:</strong> D4</p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="modal-viagens" tabindex="-1" aria-labelledby="titulo-viagens" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="titulo-viagens">Viagens na Minha Terra</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><p class="mb-1"><strong>Autor:</strong> Almeida Garrett</p><p class="mb-1"><strong>Ano:</strong> 1846</p><p class="mb-0"><strong>Estante:</strong> B1</p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+    </div></div>
+  </div>
+
+  <!-- Bootstrap 5.3.8 JS  -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scripts de validação (Ex. 06) e alternância de tema (Ex. 08) -->
+  <script>
+    // Validação do formulário
+    const form = document.querySelector(".needs-validation");
+    form.addEventListener("submit", (e) => {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      form.classList.add("was-validated");
+    });
+
+    // Alternar modo claro / escuro
+    const html = document.documentElement;
+    document.querySelector("#tema").addEventListener("click", () => {
+      const escuro = html.dataset.bsTheme === "dark";
+      html.dataset.bsTheme = escuro ? "light" : "dark";
+    });
+  </script>
+</body>
+</html>
